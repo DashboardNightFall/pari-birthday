@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffe7f0"><title>Happy Birthday Pari 🌸</title>
+<style>
+:root{--pink:#ff8eb5;--rose:#f8bfd2;--lav:#e9dcff;--cream:#fffafc;--ink:#76576b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Trebuchet MS',sans-serif;background:radial-gradient(circle at 15% 10%,#fff 0 7%,transparent 30%),linear-gradient(135deg,#ffe7ef,#f4eaff 55%,#fff2e7);overflow-x:hidden}
+main{width:min(900px,92%);margin:auto;padding:36px 0 70px;text-align:center;position:relative;z-index:1}
+h1{font-size:clamp(2.5rem,8vw,5rem);color:#d96f9b;margin:10px 0;text-shadow:0 4px #fff}h2{color:#c96f98}.sub{font-size:1.1rem}
+.panel{background:#ffffffbd;border:1px solid #fff;border-radius:28px;padding:25px;margin:22px auto;box-shadow:0 14px 45px #bd86a522;backdrop-filter:blur(8px)}
+button{border:0;border-radius:999px;padding:13px 23px;background:linear-gradient(120deg,#ff9fbe,#cdb5ff);color:#fff;font-weight:bold;font-size:1rem;cursor:pointer;box-shadow:0 6px 18px #d88ebc55}button:active{transform:scale(.97)}
+.gift{font-size:105px;cursor:pointer;display:inline-block;animation:bob 2s infinite}.gift.open{animation:pop .55s forwards}@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}@keyframes pop{to{transform:scale(1.5) rotate(12deg);opacity:0}}
+#giftMessage{display:none;font-size:1.15rem;line-height:1.7;padding:12px}#giftMessage.show{display:block;animation:fade .8s}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cake{font-size:100px;display:inline-block;animation:cake 2s ease-in-out infinite}@keyframes cake{50%{transform:translateY(-7px)}}
+.letter{font-size:1.08rem;line-height:1.9;text-align:left;max-width:650px;margin:auto;white-space:pre-line}
+.spark{position:fixed;top:-30px;pointer-events:none;z-index:0;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+#surprise{display:none;font-size:1.4rem;color:#c45d8b;line-height:1.7}#surprise.show{display:block;animation:fade 1s}
+footer{opacity:.7;font-size:.9rem;margin-top:30px}
+</style></head>
+<body><main>
+<div class="sub">🌷 A little page made with lots of love 🌷</div>
+<h1>Happy Birthday, Pari! 🎀</h1>
+<p class="sub">Today is all about celebrating YOU ✨</p>
+<section class="panel"><h2>🎁 A little gift for you</h2><p>Tap the gift to open your surprise!</p>
+<div class="gift" id="gift" role="button" tabindex="0" aria-label="Open gift">🎁</div>
+<div id="giftMessage">💗 Surprise! You deserve all the happiness, laughter, and beautiful little moments in the world. Keep shining, Pari! 🌸</div></section>
+<section class="panel"><h2>🎂 Make a birthday wish</h2><div class="cake">🎂</div><p>May every candle bring a little more magic into your year.</p><button id="wish">Make a wish ✨</button><p id="wishText"></p></section>
+<section class="panel"><h2>💌 A letter for you</h2><div class="letter">Dear Pari,
+
+I hope your birthday is as lovely and special as you are. May this new year of your life bring you countless reasons to smile, exciting adventures, peaceful days, and dreams that come true.
+
+Never forget how amazing you are. Keep being your wonderful self, keep laughing, and keep making the world a little brighter just by being in it.
+
+Wishing you the sweetest birthday ever! 💗
+
+With lots of best wishes,
+Someone who wanted to make your day special 🌷</div></section>
+<section class="panel"><h2>🌟 One last little surprise...</h2><button id="reveal">Tap for your final surprise 💝</button><p id="surprise">Pari, the world is brighter with you in it. Here's to a year filled with magic, memories, and endless smiles. Happy Birthday! 🥳💖🌸</p></section>
+<section><button id="music">♫ Play birthday music</button><p class="sub" id="musicNote">A little birthday tune, just for you 🎶</p></section>
+<footer>Made specially for Pari · 🌸💗✨</footer></main>
+<script>
+const gift=document.getElementById('gift'),msg=document.getElementById('giftMessage');
+function openGift(){if(msg.classList.contains('show'))return;gift.classList.add('open');setTimeout(()=>{gift.style.display='none';msg.classList.add('show');burst()},350)}
+gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+function burst(){for(let i=0;i<45;i++)particle(['💗','✨','🌸','🎉','⭐'][i%5])}
+function particle(symbol){let e=document.createElement('span');e.className='spark';e.textContent=symbol;e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*20)+'px';e.style.animationDuration=(3+Math.random()*4)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),7500)}
+setInterval(()=>particle(['💗','✨','🌸','⭐'][Math.floor(Math.random()*4)]),900);
+document.getElementById('wish').onclick=()=>{document.getElementById('wishText').textContent='Wish sent to the universe! 🌠 May it come true.';burst()};
+document.getElementById('reveal').onclick=()=>{document.getElementById('surprise').classList.add('show');burst()};
+let audio=null,playing=false,notes=[523.25,523.25,587.33,523.25,698.46,659.25,523.25,523.25,587.33,523.25,783.99,698.46];
+document.getElementById('music').onclick=async()=>{const btn=document.getElementById('music');if(playing){if(audio)audio.close();audio=null;playing=false;btn.textContent='♫ Play birthday music';return}const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx){document.getElementById('musicNote').textContent='Music is not supported in this browser.';return}audio=new Ctx();playing=true;btn.textContent='♫ Stop music';let i=0;function play(){if(!playing||!audio)return;let osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.value=notes[i++%notes.length];gain.gain.setValueAtTime(.0001,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.12,audio.currentTime+.03);gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.32);osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.34);setTimeout(play,370)}play()};
+</script></body></html>
